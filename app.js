@@ -1,4 +1,4 @@
-﻿const STORAGE_KEY = "contact-book.contacts.v1";
+const STORAGE_KEY = "contact-book.contacts.v1";
 const VALID_GROUPS = ["Friend", "Family", "Work", "Other"];
 
 const contactList = document.querySelector("#contact-list");
@@ -283,6 +283,59 @@ function exportBackup() {
   showToast("Your contact backup has been downloaded.");
 }
 
+async function handleImport(event) {
+  const file = event.target.files && event.target.files[0];
+  event.target.value = "";
+  if (!file) return;
+  if (file.size > 2 * 1024 * 1024) {
+    showToast("Choose a contact backup smaller than 2 MB.");
+    return;
+  }
+
+  try {
+    const backup = JSON.parse(await file.text());
+    if (!backup || backup.app !== "Contact Book" || backup.version !== 1 || !Array.isArray(backup.contacts)) {
+      throw new Error("Unsupported backup format");
+    }
+    const imported = backup.contacts.map((item) => {
+      if (!item || typeof item.name !== "string" || typeof item.phone !== "string") return null;
+      const name = item.name.trim();
+      const phone = item.phone.trim();
+      const email = typeof item.email === "string" ? item.email.trim() : "";
+      const notes = typeof item.notes === "string" ? item.notes : "";
+      const validEmail = !email || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+      if (!name || name.length > 80 || phone.length > 32 || phone.replace(/\D/g, "").length < 7 || !validEmail) return null;
+      return {
+        id: typeof item.id === "string" ? item.id : makeId(),
+        name,
+        phone,
+        email,
+        group: VALID_GROUPS.includes(item.group) ? item.group : "Other",
+        notes: notes.slice(0, 240),
+        favorite: Boolean(item.favorite),
+        createdAt: typeof item.createdAt === "string" ? item.createdAt : new Date().toISOString(),
+      };
+    });
+    if (imported.some((contact) => contact === null)) throw new Error("Backup contains an invalid contact");
+
+    const usedIds = new Set();
+    imported.forEach((contact) => {
+      if (!contact.id || usedIds.has(contact.id)) contact.id = makeId();
+      usedIds.add(contact.id);
+    });
+    if (!window.confirm("Replace your current " + state.contacts.length + " contact(s) with " + imported.length + " from this backup?")) return;
+    if (!saveContacts(imported)) return;
+    state.contacts = imported;
+    state.group = "all";
+    state.search = "";
+    searchInput.value = "";
+    updateFilterButtons();
+    render();
+    showToast("Restored " + imported.length + " contact(s) from backup.");
+  } catch {
+    showToast("That file is not a valid Contact Book backup.");
+  }
+}
 function handleSearchShortcut(event) {
   if (event.key !== "/" || event.ctrlKey || event.metaKey || event.altKey || dialog.open) return;
   const target = event.target;
@@ -295,6 +348,8 @@ document.querySelector("#add-button").addEventListener("click", openNewContact);
 emptyAddButton.addEventListener("click", openNewContact);
 document.querySelector(".close-dialog").addEventListener("click", closeDialog);
 document.querySelector(".cancel-dialog").addEventListener("click", closeDialog);
+document.querySelector("#import-button").addEventListener("click", () => document.querySelector("#import-input").click());
+document.querySelector("#import-input").addEventListener("change", handleImport);
 document.querySelector("#export-button").addEventListener("click", exportBackup);
 form.addEventListener("submit", handleSubmit);
 form.addEventListener("input", () => { formError.hidden = true; });

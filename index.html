@@ -58,6 +58,7 @@
           <div class="directory-heading">
             <div><p class="eyebrow section-eyebrow">Your little black book</p><h2 id="directory-title">The directory<span class="title-period">.</span></h2></div>
             <div class="directory-actions">
+              <button class="button button-quiet" id="import-button" type="button" title="Restore contacts from a JSON backup">Import backup</button>
               <button class="button button-quiet" id="export-button" type="button" title="Download a JSON backup">Export backup</button>
               <button class="button button-primary" id="add-button" type="button"><span class="button-plus" aria-hidden="true">+</span>Add contact</button>
             </div>
@@ -112,6 +113,7 @@
         <div class="dialog-actions"><button class="button button-quiet cancel-dialog" type="button">Cancel</button><button class="button button-primary" type="submit" id="save-button">Save contact <span aria-hidden="true">→</span></button></div>
       </form>
     </dialog>
+    <input id="import-input" type="file" accept=".json,application/json" hidden aria-label="Import a contact backup">
     <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
   </body>
 </html>
