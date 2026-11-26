@@ -1,0 +1,120 @@
+﻿<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f5f0">
+    <meta name="description" content="A simple, private contact book that keeps your important people close.">
+    <title>Contact Book — keep your people close</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#top" aria-label="Contact Book home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none"><path d="M7 7.75A2.75 2.75 0 0 1 9.75 5h15.5v21h-15.5A2.75 2.75 0 0 1 7 23.25V7.75Z" stroke="currentColor" stroke-width="2"/><path d="M7 8h15.5M12 12h6M12 16h8M12 20h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </span>
+          <span class="brand-copy"><strong>Contact Book</strong><span>Your personal directory</span></span>
+        </a>
+        <span class="privacy-note"><span class="privacy-dot"></span>Private to this browser</span>
+      </header>
+
+      <main id="top">
+        <section class="intro" aria-labelledby="page-title">
+          <div class="intro-copy">
+            <p class="eyebrow"><span class="eyebrow-line"></span>A little space for your people</p>
+            <h1 id="page-title">Keep the right<br>people <em>close.</em></h1>
+            <p class="intro-description">A thoughtful place for all the names, numbers, and little details you want to remember.</p>
+          </div>
+          <div class="intro-art" aria-hidden="true">
+            <div class="art-orbit orbit-one"></div>
+            <div class="art-orbit orbit-two"></div>
+            <div class="art-person person-back"><span>R</span></div>
+            <div class="art-person person-front"><span>A</span></div>
+            <span class="art-sparkle sparkle-one">✳</span>
+            <span class="art-sparkle sparkle-two">✦</span>
+            <span class="art-caption">good to have you</span>
+          </div>
+        </section>
+
+        <section class="overview" aria-label="Contact overview">
+          <article class="stat-card stat-total">
+            <span class="stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="9" cy="8" r="3.25" stroke="currentColor" stroke-width="1.7"/><path d="M3.5 19c.4-3.15 2.45-4.75 5.5-4.75s5.1 1.6 5.5 4.75M16 5.2a3.25 3.25 0 0 1 0 6.25M17 14.4c1.99.35 3.16 1.87 3.5 4.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+            <span class="stat-label">All your people</span><strong id="total-count" class="stat-value">0</strong>
+          </article>
+          <article class="stat-card stat-favorites">
+            <span class="stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="m12 3 2.75 5.57 6.15.9-4.45 4.33 1.05 6.12L12 17.03l-5.5 2.89 1.05-6.12L3.1 9.47l6.15-.9L12 3Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></span>
+            <span class="stat-label">Close to heart</span><strong id="favorite-count" class="stat-value">0</strong>
+          </article>
+          <article class="stat-card stat-groups">
+            <span class="stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="3.5" y="4" width="7" height="7" rx="2" stroke="currentColor" stroke-width="1.7"/><rect x="13.5" y="4" width="7" height="7" rx="2" stroke="currentColor" stroke-width="1.7"/><rect x="3.5" y="14" width="7" height="7" rx="2" stroke="currentColor" stroke-width="1.7"/><rect x="13.5" y="14" width="7" height="7" rx="2" stroke="currentColor" stroke-width="1.7"/></svg></span>
+            <span class="stat-label">Different circles</span><strong id="group-count" class="stat-value">0</strong>
+          </article>
+        </section>
+
+        <section class="directory" aria-labelledby="directory-title">
+          <div class="directory-heading">
+            <div><p class="eyebrow section-eyebrow">Your little black book</p><h2 id="directory-title">The directory<span class="title-period">.</span></h2></div>
+            <div class="directory-actions">
+              <button class="button button-quiet" id="export-button" type="button" title="Download a JSON backup">Export backup</button>
+              <button class="button button-primary" id="add-button" type="button"><span class="button-plus" aria-hidden="true">+</span>Add contact</button>
+            </div>
+          </div>
+
+          <div class="directory-tools">
+            <label class="search-box" for="search-input">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.3" stroke="currentColor" stroke-width="1.8"/><path d="m15.4 15.4 4.1 4.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              <input id="search-input" type="search" placeholder="Find someone by name or detail..." autocomplete="off">
+              <kbd>/</kbd>
+            </label>
+            <div class="filters" role="group" aria-label="Filter contacts by group">
+              <button class="filter-chip is-active" type="button" data-filter="all" aria-pressed="true">Everyone</button>
+              <button class="filter-chip" type="button" data-filter="Friend" aria-pressed="false">Friends</button>
+              <button class="filter-chip" type="button" data-filter="Family" aria-pressed="false">Family</button>
+              <button class="filter-chip" type="button" data-filter="Work" aria-pressed="false">Work</button>
+              <button class="filter-chip" type="button" data-filter="Other" aria-pressed="false">Other</button>
+            </div>
+          </div>
+
+          <div id="contact-list" class="contact-grid" aria-live="polite" aria-busy="false"></div>
+          <div id="empty-state" class="empty-state" hidden>
+            <div class="empty-illustration" aria-hidden="true"><span>?</span></div>
+            <h3 id="empty-title">Your circle starts here.</h3>
+            <p id="empty-copy">Add the first person you want to keep close.</p>
+            <button class="button button-primary" id="empty-add-button" type="button"><span class="button-plus" aria-hidden="true">+</span>Add your first contact</button>
+          </div>
+          <p class="directory-footnote"><span class="footnote-sparkle" aria-hidden="true">✳</span>Made for remembering the little things.</p>
+        </section>
+      </main>
+      <footer class="site-footer"><span>Contact Book <span id="footer-year">2026</span></span><span>Made with care, kept close.</span></footer>
+    </div>
+
+    <dialog id="contact-dialog" class="contact-dialog" aria-labelledby="dialog-title" aria-describedby="dialog-description">
+      <form id="contact-form" class="contact-form" novalidate>
+        <div class="dialog-heading">
+          <div><p class="eyebrow section-eyebrow">A new familiar face</p><h2 id="dialog-title">Add a contact<span class="title-period">.</span></h2><p id="dialog-description">Keep their details somewhere you can find them.</p></div>
+          <button class="icon-button close-dialog" type="button" aria-label="Close form"><span aria-hidden="true">×</span></button>
+        </div>
+        <input id="contact-id" name="id" type="hidden">
+        <label class="field-label" for="name-input">Full name <span>Required</span></label>
+        <input class="form-input" id="name-input" name="name" type="text" placeholder="e.g. Maya Patel" maxlength="80" autocomplete="name" required>
+        <div class="form-row">
+          <div class="form-field"><label class="field-label" for="phone-input">Phone number <span>Required</span></label><input class="form-input" id="phone-input" name="phone" type="tel" placeholder="+1 555 010 2040" maxlength="32" autocomplete="tel" required></div>
+          <div class="form-field"><label class="field-label" for="email-input">Email <span>Optional</span></label><input class="form-input" id="email-input" name="email" type="email" placeholder="maya@example.com" maxlength="120" autocomplete="email"></div>
+        </div>
+        <label class="field-label" for="group-input">Their circle</label>
+        <select class="form-input form-select" id="group-input" name="group"><option value="Friend">Friend</option><option value="Family">Family</option><option value="Work">Work</option><option value="Other">Other</option></select>
+        <label class="field-label" for="notes-input">A little note <span>Optional</span></label>
+        <textarea class="form-input form-textarea" id="notes-input" name="notes" placeholder="Birthday, how you met, coffee order..." maxlength="240" rows="3"></textarea>
+        <p class="form-error" id="form-error" role="alert" hidden></p>
+        <div class="dialog-actions"><button class="button button-quiet cancel-dialog" type="button">Cancel</button><button class="button button-primary" type="submit" id="save-button">Save contact <span aria-hidden="true">→</span></button></div>
+      </form>
+    </dialog>
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  </body>
+</html>
