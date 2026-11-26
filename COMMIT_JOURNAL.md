@@ -1,9 +1,7 @@
 # Commit Journal
 
-This individual project has **13 commits**. The first ten record the application and initial publication; commit 11 added the comprehensive report, commit 12 personalized its academic details, and commit 13 added this Bennett-themed presentation. Review the exact current history with git log --oneline --stat.
-
+This individual project has **14 commits**. The first ten record the application and initial publication; later commits expanded and personalized the report, added a presentation that was subsequently removed from the current files, and replaced it with this editable Word report. Review the exact current history with git log --oneline --stat.
 ## Project history
-
 | # | Commit | What changed |
 |---:|---|---|
 | 1 | docs: add project overview and GitHub setup guide | Added the project outline, local run instructions, and GitHub publishing guide. |
@@ -18,34 +16,23 @@ This individual project has **13 commits**. The first ten record the application
 | 10 | docs: record public GitHub release | Recorded the public repository link and updated project instructions. |
 | 11 | docs: add comprehensive project report | Replaced the short report with a complete report and formatted PDF; updated the README and journal. |
 | 12 | docs: personalize project report details | Added the supplied academic details to the report cover and regenerated its PDF. |
-| 13 | docs: add Bennett-themed project presentation | Added a 12-slide editable PowerPoint with the supplied Bennett University logo and matching brand colors. |
-| 13 | docs: add Bennett-themed project presentation | Added a 12-slide editable PowerPoint with the supplied Bennett University logo and matching brand colors. |
-
+| 13 | docs: add Bennett-themed project presentation | Added a logo-branded presentation, later superseded and removed from the current project files. |
+| 14 | docs: replace presentation with professional Word report | Added the editable, professionally formatted report and updated project documentation. |
 The public repository is https://github.com/udeeiee/contact-book.
-
-## Commands for a presentation
-
+## Commands for a project demonstration
 ~~~bash
 git status
 git log --oneline --stat
 git show --stat HEAD
 git remote -v
 ~~~
-
 - git status shows the branch and whether changes are uncommitted.
 - git log --oneline --stat shows commit messages and changed-file summaries.
 - git show --stat HEAD shows the files and line totals in the latest commit.
 - git remote -v shows where origin points.
-
 On GitHub, open the repository and choose the commits link above the file list, or go directly to https://github.com/udeeiee/contact-book/commits/main/.
-
 ## Typical workflow for a future change
-
-~~~bash
-git status
 git add <related-file>
 git commit -m "type: describe the change"
 git push origin main
-~~~
-
 Stage only the files related to one change. Use a short message that describes the change, then push the commit so the public history remains current.

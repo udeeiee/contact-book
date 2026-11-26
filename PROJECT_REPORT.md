@@ -6,7 +6,7 @@
 | Subject | Version Control Using Git and GitHub |
 | Project type | Individual |
 | Public repository | https://github.com/udeeiee/contact-book |
-| Report version | 1.1 |
+| Report version | 1.2 |
 | Report date | 26 November 2026 |
 | Student | Uday Bhardwaj |
 | Student ID | A26MCAAIG0032 |
@@ -163,7 +163,8 @@ An exported backup contains the app name, format version, export timestamp, and 
 | style.css | Color and spacing system, card and dialog appearance, responsive layout, focus and motion preferences. |
 | app.js | State, validation, CRUD actions, search/filtering, local storage, JSON import/export, and event handlers. |
 | README.md | Overview, run instructions, features, file map, and GitHub link. |
-| PROJECT_REPORT.md | Full academic project report and presentation reference. |
+| PROJECT_REPORT.md | Complete project report in Markdown source form. |
+| Contact_Book_Project_Report.docx | Editable, professionally formatted Word report with the Bennett University logo. |
 | COMMIT_JOURNAL.md | Purpose of the project’s commits and Git demonstration commands. |
 
 ### 5.2 Main application modules
@@ -187,7 +188,7 @@ The project was developed incrementally. A change is reviewed with git status, s
 
 ### 6.2 Application development milestones
 
-The original ten commits describe the implementation and initial publication. The expanded report was added in a separate documentation commit and later personalized through its own documentation update; consult the live history for the current total.
+The project currently has 14 commits. The first ten record application development and initial publication; later commits expanded and personalized the report, briefly added a presentation, and then replaced that deliverable with this editable Word report. A commit records a snapshot of repository changes; it is not a measure of time spent.
 
 | # | Short ID | Commit message | Milestone |
 |---:|---|---|---|
@@ -201,6 +202,10 @@ The original ten commits describe the implementation and initial publication. Th
 | 8 | a15927e | feat: restore contacts from validated JSON backups | Validated versioned backup restoration. |
 | 9 | b88f67b | docs: add final report and commit journal | Initial report and commit journal. |
 | 10 | fcc91f8 | docs: record public GitHub release | Public repository details and release documentation. |
+| 11 | 3641f98 | docs: add comprehensive project report | Expanded the report and added its first formatted PDF. |
+| 12 | 801139a | docs: personalize project report details | Added the supplied academic details and regenerated the PDF. |
+| 13 | f2bcc0b | docs: add Bennett-themed project presentation | Added a logo-branded PowerPoint, later removed from the current project files. |
+| 14 | current | docs: replace presentation with professional Word report | Added this editable Word report and removed the PowerPoint from the current project files. |
 
 ### 6.3 Commands for review
 
@@ -237,7 +242,7 @@ The repository does not contain an automated test suite. The following manual ac
 
 ### 8.1 Delivered result
 
-The repository contains the browser application, its source files, setup documentation, commit journal, and this report. The implemented feature set covers contact CRUD, search, group filtering, favorite status, counters, browser storage, JSON backup export, and validated restore. The remote repository is public so the source and commit history can be reviewed.
+The repository contains the browser application, setup documentation, commit journal, Markdown report, formatted PDF, and this editable Word report. The implemented feature set covers contact CRUD, search, group filtering, favorite status, counters, browser storage, JSON backup export, and validated restore. The current project files do not include the PowerPoint; its earlier addition and replacement are recorded in Git history. The public repository makes the source and commit history available for review.
 
 ### 8.2 Limitations
 
@@ -253,7 +258,7 @@ Possible enhancements include merge-aware imports, vCard/CSV support, optional e
 
 ## 9. Conclusion
 
-Contact Book combines a practical browser-based directory with a visible version-control workflow. The application demonstrates CRUD operations, validation, responsive presentation, local data persistence, and JSON backup handling. Its ten original implementation milestones show how Git records focused changes; the expanded report is maintained as a further documentation contribution. The public GitHub repository supports review of both the application and its development history.
+Contact Book combines a practical browser-based directory with a visible version-control workflow. The application demonstrates CRUD operations, validation, responsive presentation, local data persistence, and JSON backup handling. Its 14-commit history records application development, publication, report updates, and delivery of this editable Word report. The public GitHub repository supports review of the source and its development history.
 
 ## 10. References
 
