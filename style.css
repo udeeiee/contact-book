@@ -1,4 +1,4 @@
-﻿:root {
+:root {
   color-scheme: light;
   --paper: #f6f5f0;
   --surface: #fffefa;
@@ -181,7 +181,7 @@ h1 em { color: #779159; font-weight: 500; }
   .app-shell { width: min(100% - 34px, 440px); }
   .topbar { min-height: 73px; }
   .privacy-note { padding: 8px 9px; font-size: 9px; }
-  .intro { position: relative; min-height: unset; grid-template-columns: 1fr; padding: 39px 2px 22px; }
+  .intro { min-height: unset; grid-template-columns: 1fr; padding: 39px 2px 22px; }
   .intro-copy { position: relative; z-index: 1; }
   h1 { font-size: clamp(48px, 14vw, 65px); letter-spacing: -3.6px; }
   .intro-description { max-width: 330px; }
