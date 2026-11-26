@@ -1,6 +1,6 @@
 # Commit Journal
 
-This individual project has **12 commits**. The first ten record the application and initial publication; commit 11 added the comprehensive report, and commit 12 personalized its academic details. Review the exact current history with git log --oneline --stat.
+This individual project has **13 commits**. The first ten record the application and initial publication; commit 11 added the comprehensive report, commit 12 personalized its academic details, and commit 13 added this Bennett-themed presentation. Review the exact current history with git log --oneline --stat.
 
 ## Project history
 
@@ -18,6 +18,8 @@ This individual project has **12 commits**. The first ten record the application
 | 10 | docs: record public GitHub release | Recorded the public repository link and updated project instructions. |
 | 11 | docs: add comprehensive project report | Replaced the short report with a complete report and formatted PDF; updated the README and journal. |
 | 12 | docs: personalize project report details | Added the supplied academic details to the report cover and regenerated its PDF. |
+| 13 | docs: add Bennett-themed project presentation | Added a 12-slide editable PowerPoint with the supplied Bennett University logo and matching brand colors. |
+| 13 | docs: add Bennett-themed project presentation | Added a 12-slide editable PowerPoint with the supplied Bennett University logo and matching brand colors. |
 
 The public repository is https://github.com/udeeiee/contact-book.
 

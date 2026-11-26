@@ -44,11 +44,13 @@ Contacts are stored in the browser profile and origin where the app is used, und
 | app.js | Contact operations, validation, search, local storage, and JSON backup logic. |
 | PROJECT_REPORT.md | Complete project report and technical reference. |
 | Contact_Book_Project_Report.pdf | Formatted report for printing or submission. |
+| Contact_Book_Presentation.pptx | 12-slide Bennett-themed viva presentation with the university logo. |
+| Contact_Book_Presentation.pptx | 12-slide Bennett-themed viva presentation with the university logo. |
 | COMMIT_JOURNAL.md | Commit-by-commit development history and presentation commands. |
 
 ## Version control
 
-The repository contains 12 commits after report expansion and personalization: ten original development and publication milestones, followed by the comprehensive-report and student-details documentation commits. The exact current history is always available in Git and on GitHub.
+The repository contains 13 commits: ten original development and publication milestones, report and student-details updates, and this branded project presentation. The exact current history is always available in Git and on GitHub.
 
 ~~~bash
 git status
@@ -66,6 +68,8 @@ git remote -v
 
 - Read the [complete project report](PROJECT_REPORT.md).
 - Download the [formatted project report PDF](Contact_Book_Project_Report.pdf).
+- Open the [Bennett-themed project presentation](Contact_Book_Presentation.pptx).
+- Open the [Bennett-themed project presentation](Contact_Book_Presentation.pptx).
 - Review the [commit history on GitHub](https://github.com/udeeiee/contact-book/commits/main/).
 
 Use fictional contact details during a classroom demonstration. The validation checklist in the report is a manual demonstration plan; this repository does not include an automated test suite.
