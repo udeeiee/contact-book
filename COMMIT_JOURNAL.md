@@ -1,6 +1,6 @@
 # Commit Journal
 
-This individual project has **11 commits** after the expanded project report was added. The first ten commits record the application and its initial publication; the eleventh records the comprehensive report and updated documentation. Review the exact current history with git log --oneline --stat.
+This individual project has **12 commits**. The first ten record the application and initial publication; commit 11 added the comprehensive report, and commit 12 personalized its academic details. Review the exact current history with git log --oneline --stat.
 
 ## Project history
 
@@ -17,6 +17,7 @@ This individual project has **11 commits** after the expanded project report was
 | 9 | docs: add final report and commit journal | Added the original submission report and this journal. |
 | 10 | docs: record public GitHub release | Recorded the public repository link and updated project instructions. |
 | 11 | docs: add comprehensive project report | Replaced the short report with a complete report and formatted PDF; updated the README and journal. |
+| 12 | docs: personalize project report details | Added the supplied academic details to the report cover and regenerated its PDF. |
 
 The public repository is https://github.com/udeeiee/contact-book.
 

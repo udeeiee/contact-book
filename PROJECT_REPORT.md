@@ -6,13 +6,13 @@
 | Subject | Version Control Using Git and GitHub |
 | Project type | Individual |
 | Public repository | https://github.com/udeeiee/contact-book |
-| Report version | 1.0 |
+| Report version | 1.1 |
 | Report date | 26 November 2026 |
-| Student | ____________________________________ |
-| Student ID | __________________________________ |
-| Programme / Department | _______________________ |
-| Institution | __________________________________ |
-| Faculty guide | _________________________________ |
+| Student | Uday Bhardwaj |
+| Student ID | A26MCAAIG0032 |
+| Programme / Department | BCA / MCA-AI |
+| Institution | Bennett University, Greater Noida |
+| Faculty guide | Dr. Sakshi |
 
 ---
 ## Student declaration
@@ -187,7 +187,7 @@ The project was developed incrementally. A change is reviewed with git status, s
 
 ### 6.2 Application development milestones
 
-The original ten commits describe the implementation and initial publication. This expanded report is recorded in a separate documentation commit; consult the live history for the current total.
+The original ten commits describe the implementation and initial publication. The expanded report was added in a separate documentation commit and later personalized through its own documentation update; consult the live history for the current total.
 
 | # | Short ID | Commit message | Milestone |
 |---:|---|---|---|

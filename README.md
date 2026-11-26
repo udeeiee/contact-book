@@ -48,7 +48,7 @@ Contacts are stored in the browser profile and origin where the app is used, und
 
 ## Version control
 
-The repository contains 11 commits after the comprehensive-report update: ten original development and publication milestones, followed by a separate documentation commit for the expanded report. The exact current history is always available in Git and on GitHub.
+The repository contains 12 commits after report expansion and personalization: ten original development and publication milestones, followed by the comprehensive-report and student-details documentation commits. The exact current history is always available in Git and on GitHub.
 
 ~~~bash
 git status
