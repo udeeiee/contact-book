@@ -12,12 +12,34 @@ const searchInput = document.querySelector("#search-input");
 const toast = document.querySelector("#toast");
 const formError = document.querySelector("#form-error");
 const saveButton = document.querySelector("#save-button");
-const state = { contacts: [], search: "", toastTimer: null };
+const nameInput = document.querySelector("#name-input");
+const phoneInput = document.querySelector("#phone-input");
+const emailInput = document.querySelector("#email-input");
+const groupInput = document.querySelector("#group-input");
+const notesInput = document.querySelector("#notes-input");
+const state = { contacts: [], search: "", group: "all", toastTimer: null };
+
+function makeId() {
+  if (globalThis.crypto && typeof globalThis.crypto.randomUUID === "function") {
+    return globalThis.crypto.randomUUID();
+  }
+  return "contact-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+}
 
 function loadContacts() {
   try {
-    const storedContacts = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-    return Array.isArray(storedContacts) ? storedContacts : [];
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+    if (!Array.isArray(saved)) return [];
+    return saved.filter((item) => item && typeof item.name === "string").map((item) => ({
+      id: typeof item.id === "string" ? item.id : makeId(),
+      name: item.name.trim(),
+      phone: typeof item.phone === "string" ? item.phone : "",
+      email: typeof item.email === "string" ? item.email : "",
+      group: VALID_GROUPS.includes(item.group) ? item.group : "Other",
+      notes: typeof item.notes === "string" ? item.notes : "",
+      favorite: Boolean(item.favorite),
+      createdAt: typeof item.createdAt === "string" ? item.createdAt : new Date().toISOString(),
+    }));
   } catch {
     return [];
   }
@@ -28,16 +50,9 @@ function saveContacts(contacts) {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(contacts));
     return true;
   } catch {
-    showToast("Your browser could not save this contact. Check its storage settings.");
+    showToast("Your browser could not save this change. Check its storage settings.");
     return false;
   }
-}
-
-function makeId() {
-  if (globalThis.crypto && typeof globalThis.crypto.randomUUID === "function") {
-    return globalThis.crypto.randomUUID();
-  }
-  return "contact-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
 }
 
 function initialsFor(name) {
@@ -80,10 +95,11 @@ function createContactCard(contact, index) {
   avatar.setAttribute("aria-hidden", "true");
   avatar.textContent = initialsFor(contact.name);
   const favorite = document.createElement("button");
-  favorite.className = "favorite-button";
+  favorite.className = "favorite-button" + (contact.favorite ? " is-favorite" : "");
   favorite.type = "button";
-  favorite.setAttribute("aria-label", "Favorite " + contact.name);
-  favorite.setAttribute("aria-pressed", "false");
+  favorite.dataset.action = "favorite";
+  favorite.setAttribute("aria-label", (contact.favorite ? "Remove " + contact.name + " from" : "Add " + contact.name + " to") + " favorites");
+  favorite.setAttribute("aria-pressed", String(contact.favorite));
   favorite.innerHTML = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m12 3 2.75 5.57 6.15.9-4.45 4.33 1.05 6.12L12 17.03l-5.5 2.89 1.05-6.12L3.1 9.47l6.15-.9L12 3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>';
   top.append(avatar, favorite);
 
@@ -91,7 +107,7 @@ function createContactCard(contact, index) {
   name.className = "contact-name";
   name.textContent = contact.name;
   const group = document.createElement("span");
-  group.className = "contact-group";
+  group.className = "contact-group group-" + contact.group.toLowerCase();
   group.textContent = contact.group;
 
   const details = document.createElement("div");
@@ -115,36 +131,67 @@ function createContactCard(contact, index) {
   remove.textContent = "Remove";
   actions.append(edit, remove);
 
-  card.append(top, name, group, details, actions);
+  card.append(top, name, group, details);
+  if (contact.notes) {
+    const note = document.createElement("p");
+    note.className = "contact-note";
+    note.textContent = contact.notes;
+    card.append(note);
+  }
+  card.append(actions);
   return card;
 }
 
 function render() {
   const query = state.search.trim().toLocaleLowerCase();
   const visibleContacts = state.contacts.filter((contact) => {
+    const matchesGroup = state.group === "all" || contact.group === state.group;
     const searchable = [contact.name, contact.phone, contact.email, contact.group, contact.notes].join(" ").toLocaleLowerCase();
-    return searchable.includes(query);
+    return matchesGroup && searchable.includes(query);
   });
   const fragment = document.createDocumentFragment();
   visibleContacts.forEach((contact, index) => fragment.append(createContactCard(contact, index)));
   contactList.replaceChildren(fragment);
   contactList.setAttribute("aria-busy", "false");
   emptyState.hidden = visibleContacts.length > 0;
-  emptyTitle.textContent = state.contacts.length === 0 ? "Your circle starts here." : "No people found.";
-  emptyCopy.textContent = state.contacts.length === 0 ? "Add the first person you want to keep close." : "Try another search, or add someone new.";
-  emptyAddButton.hidden = state.contacts.length > 0;
+  const noContacts = state.contacts.length === 0 && !query && state.group === "all";
+  emptyTitle.textContent = noContacts ? "Your circle starts here." : "No people found.";
+  emptyCopy.textContent = noContacts ? "Add the first person you want to keep close." : "Try another search or group, or add someone new.";
+  emptyAddButton.hidden = !noContacts;
   document.querySelector("#total-count").textContent = String(state.contacts.length);
-  document.querySelector("#favorite-count").textContent = "0";
+  document.querySelector("#favorite-count").textContent = String(state.contacts.filter((contact) => contact.favorite).length);
   document.querySelector("#group-count").textContent = String(new Set(state.contacts.map((contact) => contact.group)).size);
+}
+
+function updateFilterButtons() {
+  document.querySelectorAll(".filter-chip").forEach((button) => {
+    const active = button.dataset.filter.toLowerCase() === state.group.toLowerCase();
+    button.classList.toggle("is-active", active);
+    button.setAttribute("aria-pressed", String(active));
+  });
 }
 
 function openNewContact() {
   form.reset();
   form.elements.namedItem("id").value = "";
   formError.hidden = true;
-  saveButton.firstChild.textContent = "Save contact ";
+  saveButton.textContent = "Save contact →";
   dialog.showModal();
-  document.querySelector("#name-input").focus();
+  nameInput.focus();
+}
+
+function openEditContact(contact) {
+  form.reset();
+  form.elements.namedItem("id").value = contact.id;
+  nameInput.value = contact.name;
+  phoneInput.value = contact.phone;
+  emailInput.value = contact.email;
+  groupInput.value = contact.group;
+  notesInput.value = contact.notes;
+  formError.hidden = true;
+  saveButton.textContent = "Save changes →";
+  dialog.showModal();
+  nameInput.focus();
 }
 
 function closeDialog() {
@@ -160,9 +207,6 @@ function setFormError(message, input) {
 
 function handleSubmit(event) {
   event.preventDefault();
-  const nameInput = document.querySelector("#name-input");
-  const phoneInput = document.querySelector("#phone-input");
-  const emailInput = document.querySelector("#email-input");
   const name = nameInput.value.trim();
   const phone = phoneInput.value.trim();
   const email = emailInput.value.trim();
@@ -170,21 +214,26 @@ function handleSubmit(event) {
   if (phone.replace(/\D/g, "").length < 7) return setFormError("Enter a phone number with at least 7 digits.", phoneInput);
   if (email && !emailInput.validity.valid) return setFormError("Enter a valid email address, or leave the field empty.", emailInput);
 
+  const contactId = form.elements.namedItem("id").value;
+  const existing = state.contacts.find((contact) => contact.id === contactId);
   const contact = {
-    id: makeId(),
+    id: existing ? existing.id : makeId(),
     name,
     phone,
     email,
-    group: VALID_GROUPS.includes(form.elements.namedItem("group").value) ? form.elements.namedItem("group").value : "Other",
-    notes: document.querySelector("#notes-input").value.trim(),
-    favorite: false,
+    group: VALID_GROUPS.includes(groupInput.value) ? groupInput.value : "Other",
+    notes: notesInput.value.trim(),
+    favorite: existing ? existing.favorite : false,
+    createdAt: existing ? existing.createdAt : new Date().toISOString(),
   };
-  const nextContacts = [...state.contacts, contact];
+  const nextContacts = existing
+    ? state.contacts.map((item) => item.id === contact.id ? contact : item)
+    : [...state.contacts, contact];
   if (!saveContacts(nextContacts)) return;
   state.contacts = nextContacts;
   closeDialog();
   render();
-  showToast("" + contact.name + " is in your circle now.");
+  showToast(existing ? contact.name + "'s details were updated." : contact.name + " is in your circle now.");
 }
 
 function handleCardAction(event) {
@@ -192,22 +241,78 @@ function handleCardAction(event) {
   if (!button) return;
   const card = button.closest("[data-contact-id]");
   const contact = state.contacts.find((item) => item.id === card.dataset.contactId);
-  if (!contact || button.dataset.action !== "delete") return;
-  if (!window.confirm("Remove " + contact.name + " from your contacts?")) return;
-  const nextContacts = state.contacts.filter((item) => item.id !== contact.id);
-  if (!saveContacts(nextContacts)) return;
-  state.contacts = nextContacts;
-  render();
-  showToast(contact.name + " was removed.");
+  if (!contact) return;
+
+  if (button.dataset.action === "edit") {
+    openEditContact(contact);
+    return;
+  }
+  if (button.dataset.action === "favorite") {
+    const nextContacts = state.contacts.map((item) => item.id === contact.id ? { ...item, favorite: !item.favorite } : item);
+    if (!saveContacts(nextContacts)) return;
+    state.contacts = nextContacts;
+    render();
+    showToast(contact.favorite ? "Removed from favorites." : "Added to favorites.");
+    return;
+  }
+  if (button.dataset.action === "delete" && window.confirm("Remove " + contact.name + " from your contacts?")) {
+    const nextContacts = state.contacts.filter((item) => item.id !== contact.id);
+    if (!saveContacts(nextContacts)) return;
+    state.contacts = nextContacts;
+    render();
+    showToast(contact.name + " was removed.");
+  }
+}
+
+function exportBackup() {
+  const backup = {
+    app: "Contact Book",
+    version: 1,
+    exportedAt: new Date().toISOString(),
+    contacts: state.contacts,
+  };
+  const blob = new Blob([JSON.stringify(backup, null, 2)], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "contact-book-backup-" + new Date().toISOString().slice(0, 10) + ".json";
+  document.body.append(link);
+  link.click();
+  link.remove();
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+  showToast("Your contact backup has been downloaded.");
+}
+
+function handleSearchShortcut(event) {
+  if (event.key !== "/" || event.ctrlKey || event.metaKey || event.altKey || dialog.open) return;
+  const target = event.target;
+  if (target instanceof HTMLElement && (target.isContentEditable || ["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName))) return;
+  event.preventDefault();
+  searchInput.focus();
 }
 
 document.querySelector("#add-button").addEventListener("click", openNewContact);
 emptyAddButton.addEventListener("click", openNewContact);
 document.querySelector(".close-dialog").addEventListener("click", closeDialog);
 document.querySelector(".cancel-dialog").addEventListener("click", closeDialog);
+document.querySelector("#export-button").addEventListener("click", exportBackup);
 form.addEventListener("submit", handleSubmit);
+form.addEventListener("input", () => { formError.hidden = true; });
 contactList.addEventListener("click", handleCardAction);
 searchInput.addEventListener("input", () => { state.search = searchInput.value; render(); });
+document.querySelectorAll(".filter-chip").forEach((button) => button.addEventListener("click", () => {
+  state.group = button.dataset.filter;
+  updateFilterButtons();
+  render();
+}));
+document.addEventListener("keydown", handleSearchShortcut);
+window.addEventListener("storage", (event) => {
+  if (event.key === STORAGE_KEY) {
+    state.contacts = loadContacts();
+    render();
+  }
+});
 document.querySelector("#footer-year").textContent = String(new Date().getFullYear());
 state.contacts = loadContacts();
+updateFilterButtons();
 render();
