@@ -1,4 +1,4 @@
-﻿# Project Report: Contact Book
+# Project Report: Contact Book
 
 **Subject:** Version Control Using Git and GitHub  
 **Project type:** Individual  
@@ -7,7 +7,7 @@
 
 ## 1. Abstract
 
-Contact Book is a small web app that helps a person keep contact details in one place. A user can add, find, edit, group, favorite, remove, export, and restore contacts. The app uses HTML, CSS, and JavaScript, and stores its data in the browser's local storage. Git records the development in nine focused commits. GitHub can host the repository so the project and its complete history can be reviewed.
+Contact Book is a small web app that helps a person keep contact details in one place. A user can add, find, edit, group, favorite, remove, export, and restore contacts. The app uses HTML, CSS, and JavaScript, and stores its data in the browser's local storage. Git records the development in ten focused commits. The public GitHub repository is available at https://github.com/udeeiee/contact-book.
 
 ## 2. Problem statement
 
@@ -20,7 +20,7 @@ Contact details can be scattered across notes and messages, making a person diff
 - Organize contacts by group and favorite status.
 - Save data between visits and support a portable JSON backup.
 - Use Git commits to record separate stages of individual project work.
-- Prepare a repository that can be published to GitHub for review.
+- Publish the repository on GitHub and make the commit history available for review.
 
 ## 4. Features
 
@@ -38,7 +38,7 @@ Contact details can be scattered across notes and messages, making a person diff
 - **CSS:** layout, colors, responsive breakpoints, focus styles, and reduced-motion support.
 - **JavaScript:** contact operations, validation, filtering, browser storage, and JSON import/export.
 - **Git:** local version control and commit history.
-- **GitHub:** remote repository hosting and history review after the local repository is pushed.
+- **GitHub:** public remote repository hosting for the app and its complete history.
 - **Browser:** a current desktop or mobile browser. No package installation or server is required.
 
 ## 6. How the app works
@@ -49,16 +49,15 @@ The data belongs to the browser profile on the device where it was entered. The 
 
 ## 7. Git and GitHub workflow
 
-The project history has **nine commits**. Each commit records a specific project step with a short message. The sequence starts with project setup, adds the interface and styling, implements contact features, handles finishing fixes and backup restoration, and ends with this report and the commit journal.
+The public repository is [udeeiee/contact-book](https://github.com/udeeiee/contact-book). The local `main` branch tracks `origin/main`, and the app, report, and commit history have been pushed there.
 
-To review the history in a terminal, run:
+The project history has **ten commits**. Each commit records a specific project step with a short message. The sequence starts with setup, adds the interface and styling, implements contact features, completes backup handling, and records the published project. To review it, run:
 
 ```bash
 git log --oneline
 ```
 
-To publish the repository, create an empty `contact-book` repository on GitHub, connect it as `origin`, and push the `main` branch. The exact commands are in `README.md`.
-
+For a later change, stage the related file, commit it with a clear message, then run `git push` to publish the new commit.
 ## 8. Demonstration plan
 
 1. Open `index.html` and point out the total, favorite, and group counters.
@@ -74,7 +73,7 @@ Contacts are stored in one browser profile and are not synchronized between devi
 
 ## 10. Conclusion
 
-Contact Book combines a practical contact directory with a reviewable Git history. The project demonstrates core contact-management operations, browser storage, responsive design, backup handling, and incremental version control. Publishing the repository on GitHub makes both the finished app and the sequence of commits available for review.
+Contact Book combines a practical contact directory with a reviewable Git history. The project demonstrates core contact-management operations, browser storage, responsive design, backup handling, and incremental version control. The public GitHub repository makes both the finished app and the sequence of commits available for review.
 
 ## 11. Viva questions and short answers
 
@@ -88,7 +87,7 @@ GitHub is an online service that hosts Git repositories so people can access and
 A commit is a named snapshot of staged changes. Its message summarizes the work recorded in that snapshot.
 
 **4. How can you check the commit history?**  
-Run `git log --oneline` in the project folder, or open the repository's commit history on GitHub after pushing it.
+Run `git log --oneline` in the project folder, or open the **Commits** page at https://github.com/udeeiee/contact-book.
 
 **5. How does the app remember contacts?**  
 It saves the contact list in browser local storage and reads it again when the page opens.

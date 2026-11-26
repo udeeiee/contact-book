@@ -1,4 +1,4 @@
-﻿# Contact Book
+# Contact Book
 
 **Individual project · Subject: Version Control Using Git and GitHub**
 
@@ -27,17 +27,11 @@ Contact details stay in the browser profile where they were entered. The app doe
 - `PROJECT_REPORT.md` — individual project report and demo guide.
 - `COMMIT_JOURNAL.md` — the purpose of each project commit and Git workflow.
 
-## GitHub publishing
+## GitHub repository
 
-The project already has a local Git repository and nine meaningful commits. To publish it, create an empty repository on GitHub named `contact-book`. Leave the README initialization option unchecked. Then, in a terminal opened in this project folder, run the following commands with your GitHub username:
+This project is published publicly at [udeeiee/contact-book](https://github.com/udeeiee/contact-book). The `main` branch includes the app, report, and commit history. The local repository is connected to this GitHub remote.
 
-```bash
-git branch -M main
-git remote add origin https://github.com/<YOUR-USERNAME>/contact-book.git
-git push -u origin main
-```
-
-After the first push, later changes can be shared with `git push`. The instructor can review the full development history with `git log --oneline` on GitHub or locally.
+For later changes, commit the work locally and run `git push` to share the new commit. The instructor can review the full history with `git log --oneline` or from the repository’s **Commits** page.
 
 ## Commit history
 
@@ -52,5 +46,6 @@ After the first push, later changes can be shared with `git push`. The instructo
 | 7 | `fix: remove remote font requests for offline use` | Removed external font requests so the interface loads offline. |
 | 8 | `feat: restore contacts from validated JSON backups` | Added validation and restore from an exported contact file. |
 | 9 | `docs: add final report and commit journal` | Added the project submission report and commit-by-commit record. |
+| 10 | `docs: record public GitHub release` | Added the public repository link and updated the publishing notes. |
 
 See [the project report](PROJECT_REPORT.md) and [the commit journal](COMMIT_JOURNAL.md) for presentation notes.

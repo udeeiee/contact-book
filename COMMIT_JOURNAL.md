@@ -1,6 +1,6 @@
-﻿# Commit Journal
+# Commit Journal
 
-This individual project contains **nine commits**. Each one records a project step that can be reviewed with `git log --oneline`.
+This individual project contains **ten commits**. Each one records a project step that can be reviewed with `git log --oneline`.
 
 ## Project history
 
@@ -15,8 +15,9 @@ This individual project contains **nine commits**. Each one records a project st
 | 7 | `fix: remove remote font requests for offline use` | Removed remote font dependencies so the app interface can load offline. |
 | 8 | `feat: restore contacts from validated JSON backups` | Added backup format and field validation, confirmation, and contact restore. |
 | 9 | `docs: add final report and commit journal` | Added the submission report, demonstration plan, and this journal. |
+| 10 | `docs: record public GitHub release` | Recorded the public repository link and updated the project instructions. |
 
-The local Git log contains the exact commit IDs, author, date, and messages. The repo is ready to connect to a GitHub remote using the instructions in `README.md`.
+The local Git log contains the exact commit IDs, author, date, and messages. The public repository is https://github.com/udeeiee/contact-book.
 
 ## Commands to show during a presentation
 
@@ -39,4 +40,4 @@ git commit -m "feat: describe the next contact book improvement"
 git log --oneline -n 3
 ```
 
-Stage only the files related to the improvement and use a message that explains the change. After connecting the GitHub repository, run `git push` to publish new commits.
+Stage only the files related to the improvement and use a message that explains the change. Run `git push` after each new commit to publish it to the GitHub repository.
