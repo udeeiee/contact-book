@@ -6,7 +6,7 @@
 | Subject | Version Control Using Git and GitHub |
 | Project type | Individual |
 | Public repository | https://github.com/udeeiee/contact-book |
-| Report version | 1.2 |
+| Report version | 1.3 |
 | Report date | 26 November 2026 |
 | Student | Uday Bhardwaj |
 | Student ID | A26MCAAIG0032 |
@@ -188,7 +188,7 @@ The project was developed incrementally. A change is reviewed with git status, s
 
 ### 6.2 Application development milestones
 
-The project currently has 14 commits. The first ten record application development and initial publication; later commits expanded and personalized the report, briefly added a presentation, and then replaced that deliverable with this editable Word report. A commit records a snapshot of repository changes; it is not a measure of time spent.
+The project currently has 15 commits. The first ten record application development and initial publication; later commits expanded and personalized the report, briefly added a presentation, and then replaced that deliverable with this editable Word report. A commit records a snapshot of repository changes; it is not a measure of time spent.
 
 | # | Short ID | Commit message | Milestone |
 |---:|---|---|---|
@@ -205,7 +205,8 @@ The project currently has 14 commits. The first ten record application developme
 | 11 | 3641f98 | docs: add comprehensive project report | Expanded the report and added its first formatted PDF. |
 | 12 | 801139a | docs: personalize project report details | Added the supplied academic details and regenerated the PDF. |
 | 13 | f2bcc0b | docs: add Bennett-themed project presentation | Added a logo-branded PowerPoint, later removed from the current project files. |
-| 14 | current | docs: replace presentation with professional Word report | Added this editable Word report and removed the PowerPoint from the current project files. |
+| 14 | 35b9188 | docs: replace presentation with professional Word report | Added this editable Word report and removed the PowerPoint from the current project files. |
+| 15 | current | docs: remove cover details column | Reworked the cover details as a single-column list while retaining each field label. |
 
 ### 6.3 Commands for review
 
@@ -258,7 +259,7 @@ Possible enhancements include merge-aware imports, vCard/CSV support, optional e
 
 ## 9. Conclusion
 
-Contact Book combines a practical browser-based directory with a visible version-control workflow. The application demonstrates CRUD operations, validation, responsive presentation, local data persistence, and JSON backup handling. Its 14-commit history records application development, publication, report updates, and delivery of this editable Word report. The public GitHub repository supports review of the source and its development history.
+Contact Book combines a practical browser-based directory with a visible version-control workflow. The application demonstrates CRUD operations, validation, responsive presentation, local data persistence, and JSON backup handling. Its 15-commit history records application development, publication, report updates, and delivery of this editable Word report. The public GitHub repository supports review of the source and its development history.
 
 ## 10. References
 

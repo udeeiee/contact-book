@@ -34,7 +34,7 @@ Contacts are stored in the browser profile and origin where the app is used, und
 | Contact_Book_Project_Report.pdf | Formatted report PDF for printing or submission. |
 | COMMIT_JOURNAL.md | Commit-by-commit development history and Git demonstration commands. |
 ## Version control
-The repository contains 14 commits: ten original development and publication milestones, followed by report updates and the current editable Word report. The exact history, including the superseded presentation commit, is available in Git and on GitHub.
+The repository contains 15 commits: ten original development and publication milestones, followed by report updates and the current editable Word report. The exact history, including the superseded presentation commit and cover refinement, is available in Git and on GitHub.
 ~~~bash
 git status
 git log --oneline --stat

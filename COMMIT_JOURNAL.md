@@ -1,6 +1,6 @@
 # Commit Journal
 
-This individual project has **14 commits**. The first ten record the application and initial publication; later commits expanded and personalized the report, added a presentation that was subsequently removed from the current files, and replaced it with this editable Word report. Review the exact current history with git log --oneline --stat.
+This individual project has **15 commits**. The first ten record the application and initial publication; later commits expanded and personalized the report, replaced a superseded presentation with the editable Word report, and refined the report cover. Review the exact current history with git log --oneline --stat.
 ## Project history
 | # | Commit | What changed |
 |---:|---|---|
@@ -18,6 +18,7 @@ This individual project has **14 commits**. The first ten record the application
 | 12 | docs: personalize project report details | Added the supplied academic details to the report cover and regenerated its PDF. |
 | 13 | docs: add Bennett-themed project presentation | Added a logo-branded presentation, later superseded and removed from the current project files. |
 | 14 | docs: replace presentation with professional Word report | Added the editable, professionally formatted report and updated project documentation. |
+| 15 | docs: remove cover details column | Reworked the cover details as a single-column list while retaining each field label. |
 The public repository is https://github.com/udeeiee/contact-book.
 ## Commands for a project demonstration
 ~~~bash
